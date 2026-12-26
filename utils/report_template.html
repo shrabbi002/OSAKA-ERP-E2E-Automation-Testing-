@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSAKA ERP Test Report</title>
+<style>
+:root{--ink:#1c1c1c;--muted:#5d5d5d;--line:#e2e2e2;--bg:#f6f7f8;--good:#0aac23;--bad:#dc3c3d;--warn:#fbb315;--skip:#9a9a9a;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1240px;margin:auto;padding:24px 16px 64px}
+h1{font-size:26px;margin:0 0 12px}h2{font-size:20px;margin:36px 0 12px}h3{font-size:18px;margin:24px 0 8px}
+h4{font-size:15px;margin:16px 0 6px}h5{font-size:13px;margin:10px 0 2px;color:var(--muted)}p{margin:0}
+.muted{color:var(--muted)}a{color:#0b57a4}
+.stub{background:#fdebc1;border:1px solid var(--warn);padding:10px 14px;border-radius:6px;font-weight:600;margin-bottom:14px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 20px;margin:0}
+dt{font-size:13px;color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-top:4px solid #777;border-radius:6px;padding:10px 14px}
+.tile span{display:block;font-size:13px;color:var(--muted)}.tile strong{font-size:28px;font-weight:600}
+.tile.PASS{border-top-color:var(--good)}.tile.FAIL{border-top-color:var(--bad)}.tile.BLOCKED{border-top-color:var(--warn)}.tile.SKIPPED{border-top-color:var(--skip)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}.key{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bars{display:grid;grid-template-columns:minmax(110px,max-content) 1fr max-content;gap:10px 14px;align-items:center}
+.bar{display:flex;gap:2px;height:16px}.seg{min-width:4px}.seg:last-child{border-radius:0 4px 4px 0}.bar-text{font-size:13px}
+.seg.PASS,.key.PASS{background:var(--good)}.seg.FAIL,.key.FAIL{background:var(--bad)}.seg.BLOCKED,.key.BLOCKED{background:var(--warn)}.seg.SKIPPED,.key.SKIPPED{background:var(--skip)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:#eef0f2;white-space:nowrap}
+ol{margin:0;padding-left:20px}#defects td{min-width:90px}#defects td:nth-child(n+5):nth-child(-n+8){min-width:210px}
+.badge{display:inline-block;white-space:nowrap;font-size:12px;font-weight:600;border-radius:4px;padding:1px 8px;border:1px solid}
+.badge.PASS{background:#e2f6e5;color:#006c10;border-color:#9bd9a4}.badge.FAIL{background:#fde4e4;color:#a01f20;border-color:#efa9a9}
+.badge.BLOCKED{background:#fdebc1;color:#6b4700;border-color:#e6bd5c}.badge.SKIPPED{background:#ececec;color:#444;border-color:#c4c4c4}
+.tools{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+select,input,button{font:inherit;font-size:14px;padding:5px 9px;border:1px solid #b9b9b9;border-radius:5px;background:#fff;color:inherit;max-width:100%}
+select{width:150px}button{cursor:pointer}button:hover{background:#eef0f2}
+.case{background:#fff;border:1px solid var(--line);border-radius:6px;margin:6px 0}
+summary{display:grid;grid-template-columns:130px 1fr 90px 50px 96px 55px;gap:10px;padding:9px 12px;cursor:pointer;align-items:center}
+.body{padding:4px 14px 14px;border-top:1px solid var(--line)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.compare>div{border:1px solid var(--line);border-radius:6px;padding:4px 12px 10px;overflow-wrap:anywhere}
+.compare .differs{background:#fde4e4;border-color:#efa9a9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 20px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f1f1;padding:8px;margin:0;font-size:13px}
+.shots{display:flex;flex-wrap:wrap;gap:12px}figure{margin:0;max-width:240px}figcaption{font-size:13px;color:var(--muted)}
+.thumb{width:240px;max-width:100%;border:1px solid var(--line);cursor:zoom-in;display:block}.thumb.small{width:110px;min-width:110px}
+#box{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}#box::backdrop{background:rgba(0,0,0,.8)}#box img{max-width:96vw;max-height:94vh;display:block;cursor:zoom-out}
+[hidden]{display:none!important}
+@media(max-width:700px){summary{grid-template-columns:1fr auto}.scenario{grid-column:1/-1;order:3}summary .muted{display:none}.compare{grid-template-columns:1fr}.bars{grid-template-columns:1fr}.tools{position:static}}
+@media print{body{background:#fff;font-size:12px}.tools,.noprint{display:none}main{max-width:none;padding:0}.case{break-inside:auto}figure,.thumb{max-width:100%;width:100%}.thumb.small{width:90px;min-width:0}.scroll{overflow:visible}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head><body><main>
+{{STUB}}<h1>OSAKA ERP Test Report</h1><dl class="meta">{{META}}</dl>
+<h2>Executive summary</h2><div class="tiles">{{TILES}}</div>
+<p class="muted">Pass rate is passed ÷ executed cases. Skipped cases are not counted as executed.</p>
+<h3>Results by module</h3>{{BARS}}
+<h3>Defects by severity</h3>{{SEVERITY}}
+<h3>Last 5 runs</h3>{{HISTORY}}
+<h2>Module summary</h2>{{MODULES}}
+<h2>Test case details</h2>
+<div class="tools">
+<select data-f="module" aria-label="Module"><option value="">All modules</option>{{OPT_MODULE}}</select>
+<select data-f="feature" aria-label="Feature"><option value="">All features</option>{{OPT_FEATURE}}</select>
+<select data-f="status" aria-label="Status"><option value="">All statuses</option>{{OPT_STATUS}}</select>
+<select data-f="type" aria-label="Type"><option value="">All types</option>{{OPT_TYPE}}</select>
+<select data-f="severity" aria-label="Severity"><option value="">All severities</option>{{OPT_SEVERITY}}</select>
+<input id="q" type="search" placeholder="Search TC-ID or scenario" aria-label="Search">
+<button id="failed">Show failed only</button><button id="open">Expand all</button><button id="close">Collapse all</button>
+<span id="shown" class="muted" aria-live="polite"></span></div>
+{{DETAILS}}
+<h2>Problems / defect list</h2><p class="noprint"><button id="csv">Export defects to CSV</button></p>{{DEFECTS}}
+<h2>Locator requests</h2><h3>Elements without a stable locator</h3>{{LOCATORS}}
+</main><dialog id="box"><img alt="Full-size screenshot"></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cases=$$('.case'),filters=$$('[data-f]'),q=$('#q');
+function apply(){
+  let n=0;const term=q.value.trim().toLowerCase();
+  cases.forEach(c=>{const ok=filters.every(f=>!f.value||c.dataset[f.dataset.f]===f.value)&&c.dataset.search.includes(term);c.hidden=!ok;n+=ok});
+  $$('.feature,.module').forEach(g=>g.hidden=!g.querySelector('.case:not([hidden])'));
+  $('#shown').textContent=`${n} of ${cases.length} shown`;
+}
+filters.forEach(f=>f.onchange=apply);q.oninput=apply;
+$('#failed').onclick=()=>{const s=$('[data-f=status]');s.value=s.value==='FAIL'?'':'FAIL';apply()};
+$('#open').onclick=()=>cases.forEach(c=>c.open=true);
+$('#close').onclick=()=>cases.forEach(c=>c.open=false);
+$$('img[data-ref]').forEach(i=>{const s=document.getElementById(i.dataset.ref);if(s)i.src=s.src});
+const box=$('#box'),show=i=>{box.firstChild.src=i.src;box.showModal()};
+$$('.thumb').forEach(i=>{i.onclick=()=>show(i);i.onkeydown=e=>{if(e.key==='Enter')show(i)}});
+box.onclick=()=>box.close();
+let was=[];
+addEventListener('beforeprint',()=>{was=cases.map(c=>c.open);cases.forEach(c=>c.open=true)});
+addEventListener('afterprint',()=>cases.forEach((c,i)=>c.open=was[i]));
+$('#csv').disabled=!$('#defects');
+$('#csv').onclick=()=>{
+  const cell=c=>{let t=c.innerText.trim();if(/^[=+\-@]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const csv=[...$('#defects').rows].map(r=>[...r.cells].slice(0,-1).map(cell).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+  a.download='OSAKA_defects.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+apply();
+</script></body></html>
