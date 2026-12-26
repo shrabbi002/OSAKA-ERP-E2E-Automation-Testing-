@@ -1,4 +1,4 @@
-# OSAKA ERP Automation: Procurement, Inventory, Production, Refine Return Managaement, Wastege Managaement, HR & Payroll Managaement System
+# OSAKA ERP Automation: Procurement, Inventory, Production Managaement, Refine Return Managaement, Wastege Managaement, HR & Payroll Managaement System
  
 Python, Selenium 4 and pytest. Runs against **UAT / staging only**.
 
