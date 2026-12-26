@@ -1,5 +1,5 @@
-# OSAKA ERP: UI automation suite
-
+# OSAKA ERP: Procurement, Inventory, Production, Refine Return Managaement, Wastege Managaement, HR & Payroll Managaement System
+ 
 Python, Selenium 4 and pytest. Runs against **UAT / staging only**.
 
 ## Install (Windows PowerShell)
